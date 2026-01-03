@@ -1,0 +1,36 @@
+# -----------------------------------------------------------------------------
+# SETUP INSTRUCTIONS
+# 1. Rename this file to ".env" or ".env.local"
+# 2. Fill in the values below.
+# -----------------------------------------------------------------------------
+
+# -----------------------------------------------------------------------------
+# AUTHENTICATION (NextAuth.js)
+# -----------------------------------------------------------------------------
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="56d3987ede4d13260a38b9179924a89fe7f0728edca7c3cc9540fd78e9429b2bc"
+
+# -----------------------------------------------------------------------------
+# DATABASE (Firebase Admin SDK)
+# -----------------------------------------------------------------------------
+# HOW TO GET THESE VALUES:
+# 1. Go to https://console.firebase.google.com/
+# 2. Create a new project (e.g., "event-horizon-dev").
+# 3. Go to Project Settings (gear icon) -> Service accounts.
+# 4. Click "Generate new private key".
+# 5. Open the downloaded JSON file.
+# 6. Copy the values into the fields below.
+
+FIREBASE_PROJECT_ID="event-horizon-dev"
+FIREBASE_CLIENT_EMAIL="firebase-adminsdk-fbsvc@event-horizon-dev.iam.gserviceaccount.com"
+FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCtcvHuxQKhVG3/\nb1mkn45liohJM2eqkNW+YUbvLF/mJWMKckGy9wRw+aJH2MnBK7JMg3OjPv49hEo9\nf/CFKK6u8hHFBQzENvseZ7VEjZxLJn0I8Y8LV83t1zqQYmZ/SpbiGSDxL4AzuOf7\npPG7PhyMTdzAKOf8I6QtFRQMWJT+tu8xhOeXBH1VJPGBdrwTboLaPRikixmfjhbT\np7ZNZsHe/IvWfzOp5cURK1aNMeDM78rOC7VB0b4QasbDyL0XCIKXa4pw8gd3yqIt\nGhUBpml9t6CgR3DvoGJLb3cU61X+FZZuXIOBP/d4QdjJxPc0nBK+2/jGFZM71x6Z\n1JZR1frRAgMBAAECggEAI3Blc0pIp8r28KaBM+wv7ZpZD0/UAhs2uP/qPOsdqwn/\niv5eYyEqhKTU3gYy7uetNgnzwiqYStxxSNCPxb1St8cZD17hRWQQeh1pgZjHkulJ\nyd6FQiWOG2cK/b5FQAPvAUJuIyl38dl5eMayZ3Yg4h/0l0SkZbWokVeJsZ4Vz1ce\nOfERqbG6gX6WqyOsxtxep0Y8SI63kHEIMFIuw8aTjMlhx11hK/dtfEZXICGBQTly\ndYT/DJBh5CenSwlZ0MaQqH9isRwU7t2UBdVo3SXYaFpF2iwUiapbFEoEgNaCcTkm\nLp1n/3ge4V+6bc0grKJKWsBymMnMJpMBZC5diik1KwKBgQDU9L91vJzhWwFwrcz4\noUehfvAeFJAoNkpMwOgK2QvgZw5uqcGRZHdbaIkoL0sE56H66ceFhB4+stGk9Wph\nwi1C9SzT5GemcNf6JX7m7miR6d1ar+YpIyOojRWasATjev0Qtr3yruZIBkFwWvjC\nJXuFZnLAingxgTl8lk6AJFuotwKBgQDQge9F4t3U1HIYJrcBGdLijHvkr5Avg1l5\n7HehoO6F58C3ieF6v2ST0dYRwdkupMu9MeLsFMaKOVSV2VR8MWUP6fmZB+T4D4M1\nvmoBL1dQ2VfdfRl8/XDjBrOMLXoNYgAv1/SzKPjMS2Z0Rp68SRWKVV2PgI5xMqoZ\nNgw+QhKgtwKBgQDQIJ+afwtISHxA1uvztxRd5sTgcTJuypiVKRffuj8cQzxctXYk\nFe99G86owofsNEIgCylf+T7iAjxYny4oevFndl0ofhs7FSBQLyM2qZzztoALKMym\nOdyY18Jcm1k7xjDci+1a6MrRa6O7Hn3uqVluiDDwsqRDpcs8U15HaMFYQwKBgE2x\nXNsJoecAElN1eZNrb+0Cs9eOo4dQxjJsLleHg9lZdbHuKpp2Xp/F/KI5PRfoSBKD\nWC7nvuMaYa5EgPqV3TaE1IB1NJhKD3YjMZSncz2o/tiFGM4+EaZGhPiiqWv7LF6n\ndYKcrbhSECcbeWJnSSN2k5o5KNp9KmyiewVn0VEZAoGBAKq4Sc74jYkpUBQBgA9W\nczgm/33gTF/BsFpo3UwXAVMOXECbL/z9h37YQ1hr3v3rbB4qepP8X4VDW7ZRBXOg\nFw1NrIsZYVrWs88uC4lyZ0GTn8TxBiLZ5vfIFEsAvE/1jI6WmsUZAAfVlcDPihDh\n8rdJEj47tchDN7hbMl6/+DE9\n-----END PRIVATE KEY-----\n"
+
+# -----------------------------------------------------------------------------
+# OAUTH PROVIDERS (Optional)
+# -----------------------------------------------------------------------------
+# Leave empty if you only want to test "Register / Sign In" with email/password.
+GOOGLE_CLIENT_ID=""
+GOOGLE_CLIENT_SECRET=""
+
+GITHUB_ID=""
+GITHUB_SECRET=""
