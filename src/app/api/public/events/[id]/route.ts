@@ -7,10 +7,11 @@ import { db } from '@/lib/firebase-admin'
  */
 export async function GET(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const eventDoc = await db.collection('events').doc(params.id).get();
+        const { id } = await params;
+        const eventDoc = await db.collection('events').doc(id).get();
 
         if (!eventDoc.exists) {
             return NextResponse.json(

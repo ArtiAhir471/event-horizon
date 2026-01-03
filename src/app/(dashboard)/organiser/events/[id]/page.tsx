@@ -24,7 +24,8 @@ import Link from "next/link"
 import { MetricGrid, MetricItem } from "@/components/dashboard/metric-grid"
 import { OperationalLink } from "@/components/dashboard/operational-link"
 
-export default function EventManagementDetailPage({ params }: { params: { id: string } }) {
+export default function EventManagementDetailPage({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = React.use(params)
     const [isPublished, setIsPublished] = React.useState(true)
 
     return (
@@ -39,7 +40,7 @@ export default function EventManagementDetailPage({ params }: { params: { id: st
                         <div className="flex items-center gap-2 mb-1">
                             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Management Hub</span>
                             <span className="w-1 h-1 bg-slate-800 rounded-full" />
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">ID: #{params.id || "GTS-2024"}</span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">ID: #{id || "GTS-2024"}</span>
                         </div>
                         <h2 className="text-3xl font-black tracking-tight text-white flex items-center gap-3">
                             Global Tech Summit 2024
@@ -54,12 +55,12 @@ export default function EventManagementDetailPage({ params }: { params: { id: st
                 </div>
                 <div className="flex gap-3">
                     <Button variant="outline" asChild className="glass gap-2 px-6">
-                        <Link href={`/events/${params.id || '1'}`}>
+                        <Link href={`/events/${id || '1'}`}>
                             Preview Site <ExternalLink className="w-4 h-4" />
                         </Link>
                     </Button>
                     <Button variant="outline" asChild className="gap-2 px-6 border-white/10 hover:bg-white/5">
-                        <Link href={`/organiser/events/${params.id || '1'}/edit`}>
+                        <Link href={`/organiser/events/${id || '1'}/edit`}>
                             <Settings className="w-4 h-4" /> Edit Event
                         </Link>
                     </Button>
@@ -164,7 +165,7 @@ export default function EventManagementDetailPage({ params }: { params: { id: st
                             <p className="text-xs text-slate-500">Dec 15, 10:00 AM in Main Hall</p>
                         </div>
                         <Button asChild className="w-full glass">
-                            <Link href={`/organiser/events/${params.id || '1'}/agenda`}>
+                            <Link href={`/organiser/events/${id || '1'}/agenda`}>
                                 Edit Full Agenda
                             </Link>
                         </Button>

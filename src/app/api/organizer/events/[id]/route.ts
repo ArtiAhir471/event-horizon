@@ -9,16 +9,17 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route'
  */
 export async function GET(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await params;
         const session = await getServerSession(authOptions)
 
         if (!session?.user?.email) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
-        const eventDoc = await db.collection('events').doc(params.id).get();
+        const eventDoc = await db.collection('events').doc(id).get();
 
         if (!eventDoc.exists) {
             return NextResponse.json({ error: 'Event not found' }, { status: 404 })
@@ -44,16 +45,17 @@ export async function GET(
  */
 export async function PATCH(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await params;
         const session = await getServerSession(authOptions)
 
         if (!session?.user?.email) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
-        const eventRef = db.collection('events').doc(params.id);
+        const eventRef = db.collection('events').doc(id);
         const eventDoc = await eventRef.get();
 
         if (!eventDoc.exists) {
@@ -73,7 +75,7 @@ export async function PATCH(
 
         await eventRef.update(updateData);
 
-        return NextResponse.json({ id: params.id, ...eventData, ...updateData })
+        return NextResponse.json({ id, ...eventData, ...updateData })
     } catch (error) {
         console.error('[EVENT_PATCH]', error)
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
@@ -86,16 +88,17 @@ export async function PATCH(
  */
 export async function DELETE(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await params;
         const session = await getServerSession(authOptions)
 
         if (!session?.user?.email) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
-        const eventRef = db.collection('events').doc(params.id);
+        const eventRef = db.collection('events').doc(id);
         const eventDoc = await eventRef.get();
 
         if (!eventDoc.exists) {

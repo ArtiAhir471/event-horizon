@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import React, { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
@@ -28,7 +28,8 @@ const steps = [
     { id: 4, name: "Review", icon: CheckCircle2 },
 ]
 
-export default function EditEventPage({ params }: { params: { id: string } }) {
+export default function EditEventPage({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = React.use(params)
     const [currentStep, setCurrentStep] = useState(1)
     const [isDeleting, setIsDeleting] = useState(false)
 
@@ -85,7 +86,7 @@ export default function EditEventPage({ params }: { params: { id: string } }) {
 
             <div className="flex items-center justify-between">
                 <Button variant="ghost" asChild className="text-slate-500 hover:text-white">
-                    <Link href={`/organiser/events/${params.id}`} className="flex items-center gap-2">
+                    <Link href={`/organiser/events/${id}`} className="flex items-center gap-2">
                         <ArrowLeft className="w-4 h-4" /> Back to Dashboard
                     </Link>
                 </Button>

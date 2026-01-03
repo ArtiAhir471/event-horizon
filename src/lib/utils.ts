@@ -28,11 +28,13 @@ export function formatCurrency(amount: number, currency: string = 'USD'): string
 export function formatDate(date: string | Date, format: 'short' | 'long' | 'full' = 'long'): string {
   const dateObj = typeof date === 'string' ? new Date(date) : date
 
-  const options: Intl.DateTimeFormatOptions = {
+  const formats: Record<'short' | 'long' | 'full', Intl.DateTimeFormatOptions> = {
     short: { month: 'short', day: 'numeric', year: 'numeric' },
     long: { month: 'long', day: 'numeric', year: 'numeric' },
     full: { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' },
-  }[format]
+  }
+
+  const options = formats[format]
 
   return new Intl.DateTimeFormat('en-US', options).format(dateObj)
 }

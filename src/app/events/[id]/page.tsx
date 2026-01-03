@@ -21,7 +21,8 @@ import { TicketPurchaseModal } from "@/components/events/ticket-purchase-modal"
 const MotionBox = motion.div
 const MotionSection = motion.section
 
-export default function EventDetailsPage() {
+export default function EventDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = React.use(params)
     const [isPurchaseModalOpen, setIsPurchaseModalOpen] = useState(false)
 
     return (

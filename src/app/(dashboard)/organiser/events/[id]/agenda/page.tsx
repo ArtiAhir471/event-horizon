@@ -28,7 +28,8 @@ const initialSessions = [
     { id: "s4", time: "03:00 PM", duration: "60 min", title: "Scale Architecture for 2025", speaker: "Marcus Thorne", hall: "Grand Hall", type: "Technical" },
 ]
 
-export default function AgendaManagerPage({ params }: { params: { id: string } }) {
+export default function AgendaManagerPage({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = React.use(params)
     const [sessions, setSessions] = useState(initialSessions)
     const [isAdding, setIsAdding] = useState(false)
 
@@ -38,7 +39,7 @@ export default function AgendaManagerPage({ params }: { params: { id: string } }
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
                     <Button variant="ghost" size="icon" asChild className="text-slate-500">
-                        <Link href={`/organiser/events/${params.id}`}><ArrowLeft className="w-6 h-6" /></Link>
+                        <Link href={`/organiser/events/${id}`}><ArrowLeft className="w-6 h-6" /></Link>
                     </Button>
                     <div>
                         <div className="flex items-center gap-2 mb-1">
@@ -123,8 +124,8 @@ export default function AgendaManagerPage({ params }: { params: { id: string } }
                                             <div className="md:col-span-2 space-y-1">
                                                 <div className="flex items-center gap-2">
                                                     <span className={`px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest ${session.type === 'Keynote' ? 'bg-violet-500/20 text-violet-400' :
-                                                            session.type === 'Social' ? 'bg-amber-500/20 text-amber-400' :
-                                                                'bg-blue-500/20 text-blue-400'
+                                                        session.type === 'Social' ? 'bg-amber-500/20 text-amber-400' :
+                                                            'bg-blue-500/20 text-blue-400'
                                                         }`}>
                                                         {session.type}
                                                     </span>

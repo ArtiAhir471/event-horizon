@@ -13,9 +13,12 @@ import {
     CheckCircle2,
     ArrowRight,
     ArrowLeft,
-    Plus
+    Plus,
+    Loader2
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useCreateEventMutation } from "@/lib/features/api/apiSlice"
+import { useRouter } from "next/navigation"
 
 const steps = [
     { id: 1, name: "Basics", icon: Type },
@@ -26,9 +29,38 @@ const steps = [
 
 export default function NewEventPage() {
     const [currentStep, setCurrentStep] = useState(1)
+    const [createEvent, { isLoading }] = useCreateEventMutation()
+    const router = useRouter()
+
+    const [formData, setFormData] = useState({
+        title: "",
+        description: "",
+        category: "",
+        date: "",
+        location: "",
+        price: "0",
+    })
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target
+        setFormData(prev => ({ ...prev, [name]: value }))
+    }
 
     const nextStep = () => setCurrentStep((prev) => Math.min(prev + 1, steps.length))
     const prevStep = () => setCurrentStep((prev) => Math.max(prev - 1, 1))
+
+    const handleFinish = async () => {
+        try {
+            await createEvent({
+                ...formData,
+                price: parseFloat(formData.price || "0"),
+                date: new Date(formData.date).toISOString()
+            }).unwrap()
+            router.push('/organiser/events')
+        } catch (err) {
+            console.error("Failed to create event:", err)
+        }
+    }
 
     return (
         <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in zoom-in-95 duration-500">
@@ -74,11 +106,20 @@ export default function NewEventPage() {
                         <div className="space-y-6">
                             <div className="space-y-2">
                                 <label className="text-sm font-medium text-slate-300">Event Title</label>
-                                <Input placeholder="e.g. Global Tech Summit 2024" className="h-12 text-lg" />
+                                <Input
+                                    name="title"
+                                    value={formData.title}
+                                    onChange={handleInputChange}
+                                    placeholder="e.g. Global Tech Summit 2024"
+                                    className="h-12 text-lg"
+                                />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-medium text-slate-300">Description</label>
                                 <textarea
+                                    name="description"
+                                    value={formData.description}
+                                    onChange={handleInputChange}
                                     className="w-full min-h-[150px] rounded-lg border border-white/10 bg-white/[0.03] p-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all outline-none"
                                     placeholder="Tell your attendees what to expect..."
                                 />
@@ -86,7 +127,7 @@ export default function NewEventPage() {
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-slate-300">Category</label>
-                                    <Input placeholder="Conference" />
+                                    <Input name="category" value={formData.category} onChange={handleInputChange} placeholder="Conference" />
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-slate-300">Tags (comma separated)</label>
@@ -103,7 +144,13 @@ export default function NewEventPage() {
                                     <label className="text-sm font-medium text-slate-300">Start Date</label>
                                     <div className="relative">
                                         <Calendar className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
-                                        <Input type="date" className="pl-10" />
+                                        <Input
+                                            type="date"
+                                            name="date"
+                                            value={formData.date}
+                                            onChange={handleInputChange}
+                                            className="pl-10"
+                                        />
                                     </div>
                                 </div>
                                 <div className="space-y-2">
@@ -115,7 +162,13 @@ export default function NewEventPage() {
                                 <label className="text-sm font-medium text-slate-300">Venue Location</label>
                                 <div className="relative">
                                     <MapPin className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
-                                    <Input placeholder="Enter physical address or 'Online/Virtual'" className="pl-10" />
+                                    <Input
+                                        name="location"
+                                        value={formData.location}
+                                        onChange={handleInputChange}
+                                        placeholder="Enter physical address or 'Online/Virtual'"
+                                        className="pl-10"
+                                    />
                                 </div>
                             </div>
                             <div className="p-4 rounded-xl border border-dashed border-white/10 bg-white/[0.02] flex flex-col items-center justify-center gap-2 group cursor-pointer hover:bg-white/[0.04] transition-colors">
@@ -157,12 +210,9 @@ export default function NewEventPage() {
                                     </div>
                                 ))}
                             </div>
-                            <div className="p-6 rounded-2xl bg-primary/5 border border-primary/20 space-y-4">
-                                <div className="flex items-center gap-3">
-                                    <CheckCircle2 className="w-5 h-5 text-primary" />
-                                    <h5 className="font-bold text-white">Tax & Fee Settings</h5>
-                                </div>
-                                <p className="text-xs text-slate-400">All prices include our standard 1.5% platform fee. You can choose to absorb this or pass it to attendees in the advanced settings.</p>
+                            <div className="p-2 space-y-2">
+                                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">Base Ticket Price ($)</label>
+                                <Input type="number" name="price" value={formData.price} onChange={handleInputChange} />
                             </div>
                         </div>
                     )}
@@ -182,42 +232,24 @@ export default function NewEventPage() {
                             <div className="grid grid-cols-2 gap-8">
                                 <div className="space-y-4">
                                     <h5 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Basics</h5>
-                                    <div className="space-y-2">
+                                    <div className="space-y-1">
                                         <p className="text-sm text-slate-400">Title</p>
-                                        <p className="font-bold text-white">Global Tech Summit 2024</p>
+                                        <p className="font-bold text-white">{formData.title || "Untitled Event"}</p>
                                     </div>
-                                    <div className="space-y-2">
+                                    <div className="space-y-1">
                                         <p className="text-sm text-slate-400">Location</p>
-                                        <p className="font-bold text-white">San Francisco, CA (Hybrid)</p>
+                                        <p className="font-bold text-white">{formData.location || "TBD"}</p>
                                     </div>
                                 </div>
                                 <div className="space-y-4">
                                     <h5 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Schedule</h5>
-                                    <div className="space-y-2">
+                                    <div className="space-y-1">
                                         <p className="text-sm text-slate-400">Starts</p>
-                                        <p className="font-bold text-white">December 15, 2024 @ 09:00 AM</p>
+                                        <p className="font-bold text-white">{formData.date || "TBD"}</p>
                                     </div>
-                                    <div className="space-y-2">
-                                        <p className="text-sm text-slate-400">Ends</p>
-                                        <p className="font-bold text-white">December 17, 2024 @ 06:00 PM</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="border-t border-white/5 pt-6 space-y-4">
-                                <h5 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Tickets Summary</h5>
-                                <div className="grid grid-cols-3 gap-4">
-                                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                                        <p className="text-[10px] text-slate-500 font-bold mb-1 uppercase tracking-widest">Total Tiers</p>
-                                        <p className="text-2xl font-black text-white">3</p>
-                                    </div>
-                                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                                        <p className="text-[10px] text-slate-500 font-bold mb-1 uppercase tracking-widest">Capacity</p>
-                                        <p className="text-2xl font-black text-white">800</p>
-                                    </div>
-                                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                                        <p className="text-[10px] text-slate-500 font-bold mb-1 uppercase tracking-widest">Est. Revenue</p>
-                                        <p className="text-2xl font-black text-emerald-400">$84k</p>
+                                    <div className="space-y-1">
+                                        <p className="text-sm text-slate-400">Base Price</p>
+                                        <p className="font-bold text-white">${formData.price}</p>
                                     </div>
                                 </div>
                             </div>
@@ -228,19 +260,23 @@ export default function NewEventPage() {
                     <Button
                         variant="ghost"
                         onClick={prevStep}
-                        disabled={currentStep === 1}
+                        disabled={currentStep === 1 || isLoading}
                         className="gap-2"
                     >
                         <ArrowLeft className="w-4 h-4" /> Back
                     </Button>
                     <Button
-                        onClick={nextStep}
+                        onClick={currentStep === steps.length ? handleFinish : nextStep}
+                        disabled={isLoading}
                         className="gap-2 px-8"
                     >
-                        {currentStep === steps.length ? "Finish & Launch" : "Next Step"} <ArrowRight className="w-4 h-4" />
+                        {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
+                        {currentStep === steps.length ? "Finish & Launch" : "Next Step"}
+                        {!isLoading && <ArrowRight className="w-4 h-4" />}
                     </Button>
                 </CardFooter>
             </Card>
         </div>
     )
 }
+
